@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mode Continu</title><link rel="stylesheet" href="css/style.css"></head>
+<body class="app">
+<div id="header" data-title="Mode Continu" data-sub="Rotation libre et contrôle de vitesse"></div>
+<div id="connbar"></div>
+<main class="dash cont">
+  <section class="card cmd">
+    <div><small class="eb">MODE ROUE (WHEEL MODE)</small><h3>Commande en rotation continue</h3></div>
+
+    <div class="ctrl-group">
+      <div class="group-title">État & Alimentation</div>
+      <div class="btn-grid-2">
+        <button class="btn dark" id="torque">Activer Couple</button>
+        <button class="btn" id="led">LED : OFF</button>
+      </div>
+    </div>
+
+    <div class="ctrl-group">
+      <div class="group-head"><span>Vitesse de rotation</span><span class="val-pill" id="spdTxt">300 (33.3 rpm)</span></div>
+      <input type="range" id="spd" min="0" max="1023" value="300">
+    </div>
+
+    <div class="ctrl-group">
+      <div class="group-head">
+        <span>Sens & Commande</span>
+        <label class="chk"><input type="checkbox" id="live" checked> Temps réel</label>
+      </div>
+      <div class="btn-grid-2">
+        <button class="btn dark lg" id="ccw">Anti-horaire (CCW)</button>
+        <button class="btn dark lg" id="cw">Horaire (CW)</button>
+      </div>
+      <button class="btn red lg full" id="stop">STOP</button>
+    </div>
+  </section>
+
+  <section class="card vizcard">
+    <h3>Servomoteur AX-12A (3D) <span class="badge" id="dirTxt">Arrêté</span></h3>
+    <div class="vizrow">
+      <div class="gauge" style="flex:1"><div id="view3d"></div><div id="angleTxt">0.0 rpm</div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div><small class="eb">TÉLÉMÉTRIE TEMPS RÉEL</small><h3>Retour d'information</h3></div>
+    <div class="tele">
+      <div class="tile" id="t-pos"><span>Position actuelle</span><b>-</b></div>
+      <div class="tile" id="t-spd"><span>Vitesse</span><b>-</b></div>
+      <div class="tile" id="t-volt"><span>Tension</span><b>-</b></div>
+      <div class="tile" id="t-temp"><span>Température</span><b>-</b></div>
+      <div class="tile" id="t-err"><span>Erreurs</span><b>-</b></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>Journal des trames <button class="btn sm" id="clear">Effacer</button></h3>
+    <div class="frames" id="frames"></div>
+  </section>
+</main>
+<script src="js/common.js"></script>
+<script src="js/servo3d.js"></script>
+<script src="js/continu.js"></script>
+</body></html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Système de pilotage DYNAMIXEL</title><link rel="stylesheet" href="css/style.css"></head>
+<body class="home-page">
+<div class="stage">
+  <img class="photo" src="img/servo_clean.jpg" alt="">
+  <img class="bitstream" src="img/bitstream.svg" alt="">
+  <img class="logo" src="img/logo.png" alt="UM6P - EMINES">
+  <h1>Système de pilotage DYNAMIXEL</h1>
+  <a class="gbtn dark" href="servo.html">Commencer</a>
+  <button class="gbtn light" id="about">About</button>
+  <div class="home-footer">Groupe 7 · 2026/2027</div>
+
+  <!-- à propos -->
+  <div class="overlay" id="ovAbout">
+    <div class="panel">
+      <h2>À propos</h2>
+      <p>Cette application permet le pilotage et la supervision en temps réel d'un servomoteur <b>DYNAMIXEL AX-12A</b> via une carte Arduino, avec acquisition continue de la position, de la vitesse, de la tension et de la température.</p>
+      <div class="about-list">
+        <div class="about-item"><b>Mode Servomoteur</b><span>Commande angulaire de précision (0° à 300°), réglage de vitesse et balayage automatique.</span></div>
+        <div class="about-item"><b>Mode Continu</b><span>Asservissement en rotation libre (Wheel Mode) avec contrôle du sens et de la vitesse.</span></div>
+      </div>
+      <button class="close" data-close>Fermer</button>
+    </div>
+  </div>
+</div>
+<script>
+  const ov = document.getElementById('ovAbout');
+  document.getElementById('about').onclick = () => ov.classList.add('show');
+  ov.addEventListener('click', e => {
+    if (e.target === ov || e.target.hasAttribute('data-close')) ov.classList.remove('show');
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') ov.classList.remove('show'); });
+</script>
+</body></html>

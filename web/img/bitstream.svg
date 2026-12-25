@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+<defs>
+  <!-- Dégradé avec fondu doux au niveau des bords du servomoteur -->
+  <linearGradient id="leftFade" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="770" y2="0">
+    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+    <stop offset="78%" stop-color="#ffffff" stop-opacity="1"/>
+    <stop offset="96%" stop-color="#ffffff" stop-opacity="0.25"/>
+    <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="rightFade" gradientUnits="userSpaceOnUse" x1="1140" y1="0" x2="1920" y2="0">
+    <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+    <stop offset="4%" stop-color="#ffffff" stop-opacity="0.25"/>
+    <stop offset="22%" stop-color="#ffffff" stop-opacity="1"/>
+    <stop offset="100%" stop-color="#ffffff" stop-opacity="0.95"/>
+  </linearGradient>
+  <mask id="maskL"><rect x="-120" y="0" width="900" height="1080" fill="url(#leftFade)"/></mask>
+  <mask id="maskR"><rect x="1130" y="0" width="920" height="1080" fill="url(#rightFade)"/></mask>
+
+  <linearGradient id="beamGradL" gradientUnits="userSpaceOnUse" x1="0" y1="600" x2="760" y2="570">
+    <stop offset="0%" stop-color="#00b4ff" stop-opacity="0.75"/>
+    <stop offset="65%" stop-color="#0084ff" stop-opacity="0.95"/>
+    <stop offset="100%" stop-color="#70dcff" stop-opacity="1"/>
+  </linearGradient>
+  <linearGradient id="beamGradR" gradientUnits="userSpaceOnUse" x1="1150" y1="450" x2="1920" y2="430">
+    <stop offset="0%" stop-color="#70dcff" stop-opacity="1"/>
+    <stop offset="35%" stop-color="#0084ff" stop-opacity="0.95"/>
+    <stop offset="100%" stop-color="#00b4ff" stop-opacity="0.75"/>
+  </linearGradient>
+
+  <filter id="softGlow" x="-15%" y="-35%" width="130%" height="170%">
+    <feGaussianBlur stdDeviation="16"/>
+  </filter>
+  <filter id="beamGlow" x="-10%" y="-25%" width="120%" height="150%">
+    <feGaussianBlur stdDeviation="4" result="b"/>
+    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="sparkGlow" x="-50%" y="-50%" width="200%" height="200%">
+    <feGaussianBlur stdDeviation="8" result="b"/>
+    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <path id="pL0" d="M -80,410 C 200,610 520,640 765,435" />
+  <path id="pR0" d="M 1145,315 C 1390,120 1710,110 2000,305" />
+  <path id="pL1" d="M -80,438 C 200,638 520,668 765,463" />
+  <path id="pR1" d="M 1145,343 C 1390,148 1710,138 2000,333" />
+  <path id="pL2" d="M -80,468 C 200,668 520,698 765,493" />
+  <path id="pR2" d="M 1145,373 C 1390,178 1710,168 2000,363" />
+  <path id="pL3" d="M -80,502 C 200,702 520,732 765,527" />
+  <path id="pR3" d="M 1145,407 C 1390,212 1710,202 2000,397" />
+  <path id="pL4" d="M -80,540 C 200,740 520,770 765,565" />
+  <path id="pR4" d="M 1145,445 C 1390,250 1710,240 2000,435" />
+  <path id="pL5" d="M -80,578 C 200,778 520,808 765,603" />
+  <path id="pR5" d="M 1145,483 C 1390,288 1710,278 2000,473" />
+  <path id="pL6" d="M -80,612 C 200,812 520,842 765,637" />
+  <path id="pR6" d="M 1145,517 C 1390,322 1710,312 2000,507" />
+  <path id="pL7" d="M -80,642 C 200,842 520,872 765,667" />
+  <path id="pR7" d="M 1145,547 C 1390,352 1710,342 2000,537" />
+  <path id="pL8" d="M -80,670 C 200,870 520,900 765,695" />
+  <path id="pR8" d="M 1145,575 C 1390,380 1710,370 2000,565" />
+</defs>
+  <g mask="url(#maskL)">
+    <path d="M -80,540 C 200,740 520,770 765,565" fill="none" stroke="url(#beamGradL)" stroke-width="115" filter="url(#softGlow)" opacity="0.34"/>
+    <path d="M -80,528 C 200,728 520,758 765,553" fill="none" stroke="url(#beamGradL)" stroke-width="7" filter="url(#beamGlow)" opacity="0.92"/>
+    <path d="M -80,556 C 200,756 520,786 765,581" fill="none" stroke="#80e1ff" stroke-width="3.5" filter="url(#beamGlow)" opacity="0.8"/>
+    <path d="M -80,528 C 200,728 520,758 765,553" fill="none" stroke="#ffffff" stroke-width="3" stroke-dasharray="28 160" filter="url(#beamGlow)" opacity="0.9">
+      <animate attributeName="stroke-dashoffset" from="188" to="0" dur="1.6s" repeatCount="indefinite"/>
+    </path>
+    <text font-family="'JetBrains Mono','Consolas',monospace" font-weight="700" font-size="12" fill="#0077e6" opacity="0.28" letter-spacing="2">
+      <textPath href="#pL0" startOffset="-35%">1 0 1 1 0 0 1 0 0 1 1 1 0 1 0 1 1 1 0 0 1 0 1 0 0 0 1 1 0 1 0 1 1 0 1 1 0 0 1 0 0 1 1 1 0 1 0 1 1 1 0 0 1 0 1 0 0 0 1 1 0 1 0 1 1 0 1 1 0 0 1 0 0 1 1 1 0 1 0 1 1 1 0 0 1 0 1 0 0 0 1 1 0 1 0 1 1 0 1 1 0 0 1 0 0 1 1 1 0 1 0 1 1 1 0 0 1 0 1 0 0 0 1 1 0 1 0 1 1 0 1 1 0 0 1 0 0 1 1 1 0 1 0 1 1 1 0 0 1 0 1 0 0 0 1 1 0 1 0 1
+        <animate attributeName="startOffset" from="-35%" to="0%" dur="7.5s" repeatCount="indefinite"/>
+      </textPath>
+    </text>
+    <text font-family="'JetBrains Mono','Consolas',monospace" font-weight="700" font-size="15" fill="#0077e6" opacity="0.44" letter-spacing="2">
+      <textPath href="#pL1" startOffset="-35%">0 1 1 0 1 0 0 1 1 0 1 0 1 1 1 0 0 1 0 1 1 0 1 0 1 1 0 0 0 1 1 0 0 1 1 0 1 0 0 1 1 0 1 0 1 1 1 0 0 1 0 1 1 0 1 0 1 1 0 0 0 1 1 0 0 1 1 0 1 0 0 1 1 0 1 0 1 1 1 0 0 1 0 1 1 0 1 0 1 1 0 0 0 1 1 0 0 1 1 0 1 0 0 1 1 0 1 0 1 1 1 0 0 1 0 1 1 0 1 0 1 1 0 0 0 1 1 0 0 1 1 0 1 0 0 1 1 0 1 0 1 1 1 0 0 1 0 1 1 0 1 0 1 1 0 0 0 1 1 0
+        <animate attributeName="startOffset" from="-35%" to="0%" dur="6.8s" repeatCount="indefinite"/>
+      </textPath>
+    </text>
+    <text font-family="'JetBrains Mono','Consolas',monospace" font-weight="700" font-size="18" fill="#0077e6" opacity="0.65" letter-spacing="2">
+      <textPath href="#pL2" startOffset="-35%">1 0 1 0 1 0 0 0 1 0 0 1 1 0 1 1 0 1 0 0 1 1 1 0 0 1 0 1 1 0 1 0 1 0 1 0 1 0 0 0 1 0 0 1 1 0 1 1 0 1 0 0 1 1 1 0 0 1 0 1 1 0 1 0 1 0 1 0 1 0 0 0 1 0 0 1 1 0 1 1 0 1 0 0 1 1 1 0 0 1 0 1 1 0 1 0 1 0 1 0 1 0 0 0 1 0 0 1 1 0 1 1 0 1 0 0 1 1 1 0 0 1 0 1 1 0 1 0 1 0 1 0 1 0 0 0 1 0 0 1 1 0 1 1 0 1 0 0 1 1 1 0 0 1 0 1 1 0 1 0
+        <animate attributeName="startOffset" from="-35%" to="0%" dur="6.2s" repeatCount="indefinite"/>
+      </textPath>
+    </text>
+    <text font-family="'JetBrains Mono','Consolas',monospace" font-weight="700" font-size="22" fill="#0077e6" opacity="0.88" letter-spacing="2">
+      <textPath href="#pL3" startOffset="-35%">0 1 1 0 0 0 0 1 1 1 0 1 0 1 1 0 1 0 0 1 0 1 1 1 0 0 1 0 1 1 0 1 0 1 1 0 0 0 0 1 1 1 0 1 0 1 1 0 1 0 0 1 0 1 1 1 0 0 1 0 1 1 0 1 0 1 1 0 0 0 0 1 1 1 0 1 0 1 1 0 1 0 0 1 0 1 1 1 0 0 1 0 1 1 0 1 0 1 1 0 0 0 0 1 1 1 0 1 0 1 1 0 1 0 0 1 0 1 1 1 0 0 1 0 1 1 0 1 0 1 1 0 0 0 0 1 1 1 0 1 0 1 1 0 1 0 0 1 0 1 1 1 0 0 1 0 1 1 0 1
+        <animate attributeName="startOffset" from="-35%" to="0%" dur="5.5s" repeatCount="indefinite"/>
+      </textPath>
+    </text>
+    <text font-family="'JetBrains Mono','Consolas',monospace" font-weight="700" font-size="26" fill="#0077e6" opacity="1.0" letter-spacing="2">
+      <textPath href="#pL4" startOffset="-35%">1 0 1 0 1 0 0 0 1 0 0 1 0 1 1 0 0 1 1 1 0 1 0 1 1 1 0 1 0 0 1 0 1 0 1 0 1 0 0 0 1 0 0 1 0 1 1 0 0 1 1 1 0 1 0 1 1 1 0 1 0 0 1 0 1 0 1 0 1 0 0 0 1 0 0 1 0 1 1 0 0 1 1 1 0 1 0 1 1 1 0 1 0 0 1 0 1 0 1 0 1 0 0 0 1 0 0 1 0 1 1 0 0 1 1 1 0 1 0 1 1 1 0 1 0 0 1 0 1 0 1 0 1 0 0 0 1 0 0 1 0 1 1 0 0 1 1 1 0 1 0 1 1 1 0 1 0 0 1 0
+        <animate attributeName="startOffset" from="-35%" to="0%" dur="5.0s" repeatCount="indefinite"/>
+      </textPath>
+    </text>
+    <text font-family="'JetBrains Mono','Consolas',monospace" font-weight="700" font-size="22" fill="#0077e6" opacity="0.88" letter-spacing="2">
+      <textPath href="#pL5" startOffset="-35%">0 1 0 1 0 0 1 1 1 0 1 1 0 1 0 0 1 1 0 0 1 0 0 1 0 0 1 1 0 1 1 0 0 1 0 1 0 0 1 1 1 0 1 1 0 1 0 0 1 1 0 0 1 0 0 1 0 0 1 1 0 1 1 0 0 1 0 1 0 0 1 1 1 0 1 1 0 1 0 0 1 1 0 0 1 0 0 1 0 0 1 1 0 1 1 0 0 1 0 1 0 0 1 1 1 0 1 1 0 1 0 0 1 1 0 0 1 0 0 1 0 0 1 1 0 1 1 0 0 1 0 1 0 0 1 1 1 0 1 1 0 1 0 0 1 1 0 0 1 0 0 1 0 0 1 1 0 1 1 0
+        <animate attributeName="startOffset" from="-35%" to="0%" dur="5.7s" repeatCount="indefinite"/>
+      </textPath>
+    </text>
+    <text font-family="'JetBrains Mono','Consolas',monospace" font-weight="700" font-size="18" fill="#0077e6" opacity="0.65" letter-spacing="2">
+      <textPath href="#pL6" startOffset="-35%">1 1 1 0 1 0 1 1 1 1 1 0 1 1 0 1 0 0 1 1 0 1 0 1 0 1 1 0 1 0 0 1 1 1 1 0 1 0 1 1 1 1 1 0 1 1 0 1 0 0 1 1 0 1 0 1 0 1 1 0 1 0 0 1 1 1 1 0 1 0 1 1 1 1 1 0 1 1 0 1 0 0 1 1 0 1 0 1 0 1 1 0 1 0 0 1 1 1 1 0 1 0 1 1 1 1 1 0 1 1 0 1 0 0 1 1 0 1 0 1 0 1 1 0 1 0 0 1 1 1 1 0 1 0 1 1 1 1 1 0 1 1 0 1 0 0 1 1 0 1 0 1 0 1 1 0 1 0 0 1
+        <animate attributeName="startOffset" from="-35%" to="0%" dur="6.4s" repeatCount="indefinite"/>
+      </textPath>
+    </text>
+    <text font-family="'JetBrains Mono','Consolas',monospace" font-weight="700" font-size="15" fill="#0077e6" opacity="0.44" letter-spacing="2">
+      <textPath href="#pL7" startOffset="-35%">0 1 0 0 1 1 1 1 0 0 0 0 1 0 1 0 1 1 1 1 0 1 0 0 0 0 0 0 1 0 0 0 0 1 0 0 1 1 1 1 0 0 0 0 1 0 1 0 1 1 1 1 0 1 0 0 0 0 0 0 1 0 0 0 0 1 0 0 1 1 1 1 0 0 0 0 1 0 1 0 1 1 1 1 0 1 0 0 0 0 0 0 1 0 0 0 0 1 0 0 1 1 1 1 0 0 0 0 1 0 1 0 1 1 1 1 0 1 0 0 0 0 0 0 1 0 0 0 0 1 0 0 1 1 1 1 0 0 0 0 1 0 1 0 1 1 1 1 0 1 0 0 0 0 0 0 1 0 0 0
+        <animate attributeName="startOffset" from="-35%" to="0%" dur="7.1s" repeatCount="indefinite"/>
+      </textPath>
+    </text>
+    <text font-family="'JetBrains Mono','Consolas',monospace" font-weight="700" font-size="12" fill="#0077e6" opacity="0.28" letter-spacing="2">
+      <textPath href="#pL8" startOffset="-35%">1 0 0 1 1 0 1 0 0 1 1 0 0 1 0 1 1 1 0 0 1 0 1 0 0 1 0 1 1 1 0 1 1 0 0 1 1 0 1 0 0 1 1 0 0 1 0 1 1 1 0 0 1 0 1 0 0 1 0 1 1 1 0 1 1 0 0 1 1 0 1 0 0 1 1 0 0 1 0 1 1 1 0 0 1 0 1 0 0 1 0 1 1 1 0 1 1 0 0 1 1 0 1 0 0 1 1 0 0 1 0 1 1 1 0 0 1 0 1 0 0 1 0 1 1 1 0 1 1 0 0 1 1 0 1 0 0 1 1 0 0 1 0 1 1 1 0 0 1 0 1 0 0 1 0 1 1 1 0 1
+        <animate attributeName="startOffset" from="-35%" to="0%" dur="7.8s" repeatCount="indefinite"/>
+      </textPath>
+    </text>
+  </g>
+  <!-- Point lumineux de connexion sur le flanc gauche du servo -->
+  <ellipse cx="745" cy="548" rx="28" ry="12" transform="rotate(-28 745 548)" fill="#70dcff" filter="url(#sparkGlow)" opacity="0.75">
+    <animate attributeName="opacity" values="0.55;0.9;0.55" dur="2.2s" repeatCount="indefinite"/>
+  </ellipse>
+  <g mask="url(#maskR)">
+    <path d="M 1145,445 C 1390,250 1710,240 2000,435" fill="none" stroke="url(#beamGradR)" stroke-width="115" filter="url(#softGlow)" opacity="0.34"/>
+    <path d="M 1145,433 C 1390,238 1710,228 2000,423" fill="none" stroke="url(#beamGradR)" stroke-width="7" filter="url(#beamGlow)" opacity="0.92"/>
+    <path d="M 1145,461 C 1390,266 1710,256 2000,451" fill="none" stroke="#80e1ff" stroke-width="3.5" filter="url(#beamGlow)" opacity="0.8"/>
+    <path d="M 1145,433 C 1390,238 1710,228 2000,423" fill="none" stroke="#ffffff" stroke-width="3" stroke-dasharray="28 160" filter="url(#beamGlow)" opacity="0.9">
+      <animate attributeName="stroke-dashoffset" from="188" to="0" dur="1.6s" repeatCount="indefinite"/>
+    </path>
+    <text font-family="'JetBrains Mono','Consolas',monospace" font-weight="700" font-size="12" fill="#0077e6" opacity="0.28" letter-spacing="2">
+      <textPath href="#pR0" startOffset="-35%">1 0 1 1 0 0 1 0 0 1 1 1 0 1 0 1 1 1 0 0 1 0 1 0 0 0 1 1 0 1 0 1 1 0 1 1 0 0 1 0 0 1 1 1 0 1 0 1 1 1 0 0 1 0 1 0 0 0 1 1 0 1 0 1 1 0 1 1 0 0 1 0 0 1 1 1 0 1 0 1 1 1 0 0 1 0 1 0 0 0 1 1 0 1 0 1 1 0 1 1 0 0 1 0 0 1 1 1 0 1 0 1 1 1 0 0 1 0 1 0 0 0 1 1 0 1 0 1 1 0 1 1 0 0 1 0 0 1 1 1 0 1 0 1 1 1 0 0 1 0 1 0 0 0 1 1 0 1 0 1
+        <animate attributeName="startOffset" from="-35%" to="0%" dur="7.5s" repeatCount="indefinite"/>
+      </textPath>
+    </text>
+    <text font-family="'JetBrains Mono','Consolas',monospace" font-weight="700" font-size="15" fill="#0077e6" opacity="0.44" letter-spacing="2">
+      <textPath href="#pR1" startOffset="-35%">0 1 1 0 1 0 0 1 1 0 1 0 1 1 1 0 0 1 0 1 1 0 1 0 1 1 0 0 0 1 1 0 0 1 1 0 1 0 0 1 1 0 1 0 1 1 1 0 0 1 0 1 1 0 1 0 1 1 0 0 0 1 1 0 0 1 1 0 1 0 0 1 1 0 1 0 1 1 1 0 0 1 0 1 1 0 1 0 1 1 0 0 0 1 1 0 0 1 1 0 1 0 0 1 1 0 1 0 1 1 1 0 0 1 0 1 1 0 1 0 1 1 0 0 0 1 1 0 0 1 1 0 1 0 0 1 1 0 1 0 1 1 1 0 0 1 0 1 1 0 1 0 1 1 0 0 0 1 1 0
+        <animate attributeName="startOffset" from="-35%" to="0%" dur="6.8s" repeatCount="indefinite"/>
+      </textPath>
+    </text>
+    <text font-family="'JetBrains Mono','Consolas',monospace" font-weight="700" font-size="18" fill="#0077e6" opacity="0.65" letter-spacing="2">
+      <textPath href="#pR2" startOffset="-35%">1 0 1 0 1 0 0 0 1 0 0 1 1 0 1 1 0 1 0 0 1 1 1 0 0 1 0 1 1 0 1 0 1 0 1 0 1 0 0 0 1 0 0 1 1 0 1 1 0 1 0 0 1 1 1 0 0 1 0 1 1 0 1 0 1 0 1 0 1 0 0 0 1 0 0 1 1 0 1 1 0 1 0 0 1 1 1 0 0 1 0 1 1 0 1 0 1 0 1 0 1 0 0 0 1 0 0 1 1 0 1 1 0 1 0 0 1 1 1 0 0 1 0 1 1 0 1 0 1 0 1 0 1 0 0 0 1 0 0 1 1 0 1 1 0 1 0 0 1 1 1 0 0 1 0 1 1 0 1 0
+        <animate attributeName="startOffset" from="-35%" to="0%" dur="6.2s" repeatCount="indefinite"/>
+      </textPath>
+    </text>
+    <text font-family="'JetBrains Mono','Consolas',monospace" font-weight="700" font-size="22" fill="#0077e6" opacity="0.88" letter-spacing="2">
+      <textPath href="#pR3" startOffset="-35%">0 1 1 0 0 0 0 1 1 1 0 1 0 1 1 0 1 0 0 1 0 1 1 1 0 0 1 0 1 1 0 1 0 1 1 0 0 0 0 1 1 1 0 1 0 1 1 0 1 0 0 1 0 1 1 1 0 0 1 0 1 1 0 1 0 1 1 0 0 0 0 1 1 1 0 1 0 1 1 0 1 0 0 1 0 1 1 1 0 0 1 0 1 1 0 1 0 1 1 0 0 0 0 1 1 1 0 1 0 1 1 0 1 0 0 1 0 1 1 1 0 0 1 0 1 1 0 1 0 1 1 0 0 0 0 1 1 1 0 1 0 1 1 0 1 0 0 1 0 1 1 1 0 0 1 0 1 1 0 1
+        <animate attributeName="startOffset" from="-35%" to="0%" dur="5.5s" repeatCount="indefinite"/>
+      </textPath>
+    </text>
+    <text font-family="'JetBrains Mono','Consolas',monospace" font-weight="700" font-size="26" fill="#0077e6" opacity="1.0" letter-spacing="2">
+      <textPath href="#pR4" startOffset="-35%">1 0 1 0 1 0 0 0 1 0 0 1 0 1 1 0 0 1 1 1 0 1 0 1 1 1 0 1 0 0 1 0 1 0 1 0 1 0 0 0 1 0 0 1 0 1 1 0 0 1 1 1 0 1 0 1 1 1 0 1 0 0 1 0 1 0 1 0 1 0 0 0 1 0 0 1 0 1 1 0 0 1 1 1 0 1 0 1 1 1 0 1 0 0 1 0 1 0 1 0 1 0 0 0 1 0 0 1 0 1 1 0 0 1 1 1 0 1 0 1 1 1 0 1 0 0 1 0 1 0 1 0 1 0 0 0 1 0 0 1 0 1 1 0 0 1 1 1 0 1 0 1 1 1 0 1 0 0 1 0
+        <animate attributeName="startOffset" from="-35%" to="0%" dur="5.0s" repeatCount="indefinite"/>
+      </textPath>
+    </text>
+    <text font-family="'JetBrains Mono','Consolas',monospace" font-weight="700" font-size="22" fill="#0077e6" opacity="0.88" letter-spacing="2">
+      <textPath href="#pR5" startOffset="-35%">0 1 0 1 0 0 1 1 1 0 1 1 0 1 0 0 1 1 0 0 1 0 0 1 0 0 1 1 0 1 1 0 0 1 0 1 0 0 1 1 1 0 1 1 0 1 0 0 1 1 0 0 1 0 0 1 0 0 1 1 0 1 1 0 0 1 0 1 0 0 1 1 1 0 1 1 0 1 0 0 1 1 0 0 1 0 0 1 0 0 1 1 0 1 1 0 0 1 0 1 0 0 1 1 1 0 1 1 0 1 0 0 1 1 0 0 1 0 0 1 0 0 1 1 0 1 1 0 0 1 0 1 0 0 1 1 1 0 1 1 0 1 0 0 1 1 0 0 1 0 0 1 0 0 1 1 0 1 1 0
+        <animate attributeName="startOffset" from="-35%" to="0%" dur="5.7s" repeatCount="indefinite"/>
+      </textPath>
+    </text>
+    <text font-family="'JetBrains Mono','Consolas',monospace" font-weight="700" font-size="18" fill="#0077e6" opacity="0.65" letter-spacing="2">
+      <textPath href="#pR6" startOffset="-35%">1 1 1 0 1 0 1 1 1 1 1 0 1 1 0 1 0 0 1 1 0 1 0 1 0 1 1 0 1 0 0 1 1 1 1 0 1 0 1 1 1 1 1 0 1 1 0 1 0 0 1 1 0 1 0 1 0 1 1 0 1 0 0 1 1 1 1 0 1 0 1 1 1 1 1 0 1 1 0 1 0 0 1 1 0 1 0 1 0 1 1 0 1 0 0 1 1 1 1 0 1 0 1 1 1 1 1 0 1 1 0 1 0 0 1 1 0 1 0 1 0 1 1 0 1 0 0 1 1 1 1 0 1 0 1 1 1 1 1 0 1 1 0 1 0 0 1 1 0 1 0 1 0 1 1 0 1 0 0 1
+        <animate attributeName="startOffset" from="-35%" to="0%" dur="6.4s" repeatCount="indefinite"/>
+      </textPath>
+    </text>
+    <text font-family="'JetBrains Mono','Consolas',monospace" font-weight="700" font-size="15" fill="#0077e6" opacity="0.44" letter-spacing="2">
+      <textPath href="#pR7" startOffset="-35%">0 1 0 0 1 1 1 1 0 0 0 0 1 0 1 0 1 1 1 1 0 1 0 0 0 0 0 0 1 0 0 0 0 1 0 0 1 1 1 1 0 0 0 0 1 0 1 0 1 1 1 1 0 1 0 0 0 0 0 0 1 0 0 0 0 1 0 0 1 1 1 1 0 0 0 0 1 0 1 0 1 1 1 1 0 1 0 0 0 0 0 0 1 0 0 0 0 1 0 0 1 1 1 1 0 0 0 0 1 0 1 0 1 1 1 1 0 1 0 0 0 0 0 0 1 0 0 0 0 1 0 0 1 1 1 1 0 0 0 0 1 0 1 0 1 1 1 1 0 1 0 0 0 0 0 0 1 0 0 0
+        <animate attributeName="startOffset" from="-35%" to="0%" dur="7.1s" repeatCount="indefinite"/>
+      </textPath>
+    </text>
+    <text font-family="'JetBrains Mono','Consolas',monospace" font-weight="700" font-size="12" fill="#0077e6" opacity="0.28" letter-spacing="2">
+      <textPath href="#pR8" startOffset="-35%">1 0 0 1 1 0 1 0 0 1 1 0 0 1 0 1 1 1 0 0 1 0 1 0 0 1 0 1 1 1 0 1 1 0 0 1 1 0 1 0 0 1 1 0 0 1 0 1 1 1 0 0 1 0 1 0 0 1 0 1 1 1 0 1 1 0 0 1 1 0 1 0 0 1 1 0 0 1 0 1 1 1 0 0 1 0 1 0 0 1 0 1 1 1 0 1 1 0 0 1 1 0 1 0 0 1 1 0 0 1 0 1 1 1 0 0 1 0 1 0 0 1 0 1 1 1 0 1 1 0 0 1 1 0 1 0 0 1 1 0 0 1 0 1 1 1 0 0 1 0 1 0 0 1 0 1 1 1 0 1
+        <animate attributeName="startOffset" from="-35%" to="0%" dur="7.8s" repeatCount="indefinite"/>
+      </textPath>
+    </text>
+  </g>
+  <!-- Point lumineux d'émergence sur le flanc droit du servo -->
+  <ellipse cx="1165" cy="432" rx="28" ry="12" transform="rotate(-28 1165 432)" fill="#70dcff" filter="url(#sparkGlow)" opacity="0.75">
+    <animate attributeName="opacity" values="0.55;0.9;0.55" dur="2.2s" repeatCount="indefinite"/>
+  </ellipse>
+</svg>

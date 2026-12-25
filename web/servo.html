@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mode Servomoteur</title><link rel="stylesheet" href="css/style.css"></head>
+<body class="app">
+<div id="header" data-title="Mode Servomoteur" data-sub="Commande en position et retour d'état"></div>
+<div id="connbar"></div>
+<main class="dash servo">
+  <section class="card cmd">
+    <div><small class="eb">PILOTAGE ANGULAIRE</small><h3>Commande en position</h3></div>
+
+    <div class="ctrl-group">
+      <div class="group-title">État & Alimentation</div>
+      <div class="btn-grid-2">
+        <button class="btn dark" id="torque">Activer Couple</button>
+        <button class="btn" id="led">LED : OFF</button>
+      </div>
+    </div>
+
+    <div class="ctrl-group">
+      <div class="group-head"><span>Position cible</span><span class="val-pill" id="posPill">150.0° · 512</span></div>
+      <input type="range" id="posSlider" min="0" max="1023" value="512">
+      <div class="input-pair">
+        <div class="field"><label>Angle (°)</label><input type="number" id="deg" min="0" max="300" step="0.1" value="150"></div>
+        <div class="field"><label>Pas (0-1023)</label><input type="number" id="posVal" min="0" max="1023" value="512"></div>
+      </div>
+      <div class="preset-grid">
+        <button class="btn sm" data-deg="0">0°</button>
+        <button class="btn sm" data-deg="60">60°</button>
+        <button class="btn sm" data-deg="150">150°</button>
+        <button class="btn sm" data-deg="240">240°</button>
+        <button class="btn sm" data-deg="300">300°</button>
+      </div>
+    </div>
+
+    <div class="ctrl-group">
+      <div class="group-head"><span>Vitesse de déplacement</span><span class="val-pill" id="spdTxt">150 (16.7 rpm)</span></div>
+      <input type="range" id="spdSlider" min="1" max="1023" value="150">
+    </div>
+
+    <div class="ctrl-group">
+      <div class="group-head">
+        <span>Exécution</span>
+        <label class="chk"><input type="checkbox" id="live"> Temps réel</label>
+      </div>
+      <div class="btn-grid-2">
+        <button class="btn dark lg" id="send">Envoyer</button>
+        <button class="btn red lg" id="stop">Stop</button>
+      </div>
+    </div>
+
+    <div class="ctrl-group">
+      <div class="group-title">Balayage automatique (°)</div>
+      <div class="sweep-row">
+        <input type="number" id="swA" min="0" max="300" value="60">
+        <span class="mut">à</span>
+        <input type="number" id="swB" min="0" max="300" value="240">
+        <button class="btn sm dark grow" id="sweep">Aller-retour</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card vizcard">
+    <h3>Servomoteur AX-12A (3D) <span class="badge" id="state">En attente</span></h3>
+    <div class="vizrow">
+      <div class="gauge" style="flex:1"><div id="view3d"></div><div id="angleTxt">-</div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div><small class="eb">TÉLÉMÉTRIE TEMPS RÉEL</small><h3>Retour d'information</h3></div>
+    <div class="tele">
+      <div class="tile" id="t-pos"><span>Position actuelle</span><b>-</b></div>
+      <div class="tile" id="t-spd"><span>Vitesse</span><b>-</b></div>
+      <div class="tile" id="t-volt"><span>Tension</span><b>-</b></div>
+      <div class="tile" id="t-temp"><span>Température</span><b>-</b></div>
+      <div class="tile" id="t-err"><span>Erreurs</span><b>-</b></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>Journal des trames <button class="btn sm" id="clear">Effacer</button></h3>
+    <div class="frames" id="frames"></div>
+  </section>
+</main>
+<script src="js/common.js"></script>
+<script src="js/servo3d.js"></script>
+<script src="js/servo.js"></script>
+</body></html>
